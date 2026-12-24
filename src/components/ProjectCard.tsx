@@ -17,7 +17,8 @@ export default function ProjectCard({ project }: { project: ProjectDTO }) {
             src={cover}
             alt={project.title}
             width={1200}
-            height={675}
+            height={943}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="h-full w-full object-cover opacity-95 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100 dark:opacity-85"
             priority={false}
           />

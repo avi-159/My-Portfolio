@@ -2,13 +2,9 @@ import { Suspense } from "react";
 import { getAllProjects, getAllTagNames } from "@/lib/queries";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
 
-export const revalidate = 0;
-
-export default async function ProjectsPage() {
-  const [allProjects, allTags] = await Promise.all([
-    getAllProjects(),
-    getAllTagNames(),
-  ]);
+export default function ProjectsPage() {
+  const allProjects = getAllProjects();
+  const allTags = getAllTagNames();
 
   return (
     <section>

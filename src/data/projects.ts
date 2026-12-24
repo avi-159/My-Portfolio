@@ -193,7 +193,7 @@ export const PROJECTS: ProjectDetailData[] = [
     role: "Data Engineer & BI Analyst",
     category: "Data Engineering",
     year: 2024,
-    cover: "/olist-cover.png",
+    cover: "/olist-cover.webp",
     featured: false,
     summary:
       "End-to-end data engineering and analytics pipeline processing 100k+ orders across 9 relational tables, with modular Python ETL, SQL KPI modeling, and an interactive Tableau Public dashboard.",

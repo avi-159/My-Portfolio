@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProjectBySlug } from "@/lib/queries";
+import { getAllProjectSlugs, getProjectBySlug } from "@/lib/queries";
+
+export function generateStaticParams() {
+  return getAllProjectSlugs().map((slug) => ({ slug }));
+}
 
 export default async function ProjectDetail({
   params,
@@ -9,7 +13,7 @@ export default async function ProjectDetail({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const project = getProjectBySlug(slug);
   if (!project) return notFound();
 
   return (
@@ -65,7 +69,8 @@ export default async function ProjectDetail({
             src={project.cover}
             alt={project.title}
             width={1200}
-            height={675}
+            height={943}
+            sizes="(max-width: 1024px) 100vw, 976px"
             className="h-auto w-full object-cover"
             priority
           />
@@ -117,6 +122,7 @@ export default async function ProjectDetail({
               <iframe
                 src={project.tableauEmbedUrl}
                 title={`${project.title} Tableau Dashboard`}
+                loading="lazy"
                 className="aspect-[16/9] w-full border-0"
               />
             </section>

@@ -110,7 +110,7 @@ const DATA = [
     summary:
       "End-to-end data engineering and analytics pipeline processing 100k+ orders across 9 relational tables, with modular Python ETL, SQL KPI modeling, and an interactive Tableau Public dashboard.",
     year: 2024,
-    cover: "/olist-cover.png",
+    cover: "/olist-cover.webp",
     tags: ["Python", "SQL", "Tableau", "ETL"],
     metrics: [
       { label: "Dataset Size", value: "100k+ Orders" },
