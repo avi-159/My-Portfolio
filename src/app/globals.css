@@ -1,30 +1,43 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --chart-grid: rgba(15, 23, 42, 0.1);
+  --chart-axis: rgba(15, 23, 42, 0.65);
+  --chart-axis-line: rgba(15, 23, 42, 0.15);
+  --chart-stroke: #0f172a;
+  --chart-fill-start: #0f172a;
+  --chart-dot-stroke: rgba(255, 255, 255, 0.9);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #020617;
+  --foreground: #f1f5f9;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-axis: rgba(255, 255, 255, 0.7);
+  --chart-axis-line: rgba(255, 255, 255, 0.15);
+  --chart-stroke: rgba(255, 255, 255, 0.9);
+  --chart-fill-start: #ffffff;
+  --chart-dot-stroke: rgba(2, 6, 23, 0.8);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand: #0f172a;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;

@@ -12,26 +12,23 @@ import {
   ReferenceDot,
 } from "recharts";
 
-/** Categories we’ll visualize with distinct dot colors */
 type Category = "Education" | "Work" | "Project";
 
-/** A unified milestone for education + work + project beats */
 export type JourneyMilestone = {
-  year: number; // e.g., 2015, 2018, 2019...
-  title: string; // short label, e.g., "B.Tech (VIT)"
-  blurb: string; // 1–2 sentence description for tooltip
-  category: Category; // "Education" | "Work" | "Project"
-  value: number; // 0–100 index for a gentle “progress” curve
-  link?: string; // optional deep link (e.g., /projects/airbnb-demand)
+  year: number;
+  title: string;
+  blurb: string;
+  category: Category;
+  value: number;
+  link?: string;
 };
 
-/** Default data — edit freely */
 const data: JourneyMilestone[] = [
   {
     year: 2015,
     title: "B.Tech (VIT)",
     blurb:
-      "Started B.Tech in Mechanical Engineering at VIT. Built foundations in systems thinking and problem‑solving.",
+      "Started B.Tech in Mechanical Engineering at VIT (CGPA 8.3/10). Built foundations in systems thinking and problem-solving.",
     category: "Education",
     value: 10,
   },
@@ -39,7 +36,7 @@ const data: JourneyMilestone[] = [
     year: 2018,
     title: "DRDO Internship",
     blurb:
-      "Analysed NASA SMAP satellite data to assess terrain mobility for military vehicles — first exposure to large‑scale, decision‑critical data.",
+      "Analysed NASA SMAP satellite data to assess terrain mobility for military vehicles — first exposure to large-scale, decision-critical data.",
     category: "Work",
     value: 25,
   },
@@ -47,93 +44,101 @@ const data: JourneyMilestone[] = [
     year: 2019,
     title: "Infosys — Test Analyst",
     blurb:
-      "Joined Infosys; began building automation scripts, reporting dashboards, and QA processes across energy/banking/utilities.",
+      "Joined Infosys; built Selenium/Java/TestNG automation frameworks, 500+ end-to-end workflows, and QA processes across banking and energy.",
     category: "Work",
-    value: 40,
+    value: 42,
   },
   {
     year: 2021,
-    title: "Impact @ Infosys",
+    title: "Claims Management (SCE)",
     blurb:
-      "50+ automation scripts; 30% ↓ defect leakage and 70% ↑ delivery efficiency; weekly KPI storytelling to stakeholders.",
-    category: "Work",
-    value: 60,
+      "RBAC & claims workflows for 15M+ residents: 35% fewer settlement errors, 40% less manual testing, and 30% higher release reliability.",
+    category: "Project",
+    value: 56,
+    link: "/projects/claims-management-system",
+  },
+  {
+    year: 2022,
+    title: "Fraud Detection (BDO Unibank)",
+    blurb:
+      "Automated Cheque Verification System handling ₱1T+ annually with MICR/UV checks, BSP compliance, and 45% less manual intervention.",
+    category: "Project",
+    value: 68,
+    link: "/projects/fraud-detection-cheque-verification",
   },
   {
     year: 2023,
     title: "MSc Business Analytics (UoG)",
     blurb:
-      "Level‑up in SQL, Python, statistics & forecasting; sharpened data storytelling to connect methods with outcomes.",
+      "First-class (1.1) honours at University of Galway — Big Data Analytics, Database Systems, Statistical Techniques & Business Modelling.",
     category: "Education",
-    value: 75,
+    value: 78,
   },
   {
     year: 2024,
     title: "Airbnb Demand (GBM R² 0.9277)",
     blurb:
-      "Integrated bookings, reviews, weather & events; features like availability ratio, event counts & sentiment drove performance.",
+      "Integrated booking, review, weather, and event data with SQL, Python, and Tableau for demand forecasting and pricing insights.",
     category: "Project",
-    value: 85,
-    link: "/projects",
+    value: 88,
+    link: "/projects/airbnb-demand-prediction",
   },
   {
     year: 2024.5,
-    title: "CaseCraft (Gen‑AI Legal Tech)",
+    title: "CaseCraft (Gen-AI Legal Tech)",
     blurb:
-      "Automates drafting, summarization, argument generation & moot prep — demoed faster legal workflows.",
+      "Automates drafting, case summarization, argument generation, and moot court prep using Gen-AI and NLP.",
     category: "Project",
-    value: 88,
-    link: "/projects",
+    value: 92,
+    link: "/projects/casecraft-legal-tech",
   },
   {
-    year: 2025,
+    year: 2026,
     title: "Today",
     blurb:
-      "Applying systems thinking + analytics to mission‑driven problems; portfolio live with projects & dashboards.",
+      "Combining enterprise QA automation expertise with business analytics and AI to deliver reliable, measurable outcomes.",
     category: "Work",
-    value: 92,
+    value: 96,
   },
 ];
 
-/** Category colors for the dots (subtle but distinct on dark UI) */
 const catColor: Record<Category, string> = {
-  Education: "#60a5fa", // sky-400
-  Work: "#34d399", // emerald-400
-  Project: "#a78bfa", // violet-400
+  Education: "#3b82f6", // blue-500
+  Work: "#10b981", // emerald-500
+  Project: "#8b5cf6", // violet-500
 };
 
-/** Minimal tooltip props typed around our data structure (no `any`, no Recharts generics). */
-type DarkTooltipProps = {
+type ThemeTooltipProps = {
   active?: boolean;
   payload?: ReadonlyArray<{ payload: JourneyMilestone }>;
 };
 
-/** Dark tooltip with category color chip */
-function DarkTooltip({ active, payload }: DarkTooltipProps) {
+function ThemeTooltip({ active, payload }: ThemeTooltipProps) {
   if (!active || !payload || payload.length === 0) return null;
 
-  // payload[0].payload is the original datum we fed to the chart
   const m = payload[0].payload;
 
   return (
-    <div className="max-w-[320px] rounded-xl border border-white/10 bg-slate-900/90 p-3 text-xs text-slate-200 shadow-xl backdrop-blur-sm">
+    <div className="max-w-[320px] rounded-xl border border-slate-200 bg-white/95 p-3 text-xs text-slate-700 shadow-xl backdrop-blur-sm dark:border-white/10 dark:bg-slate-900/95 dark:text-slate-200">
       <div className="flex items-center gap-2">
         <span
           className="inline-block h-2.5 w-2.5 rounded-full"
           style={{ backgroundColor: catColor[m.category] }}
         />
-        <div className="font-semibold text-slate-100">
+        <div className="font-semibold text-slate-900 dark:text-slate-100">
           {Math.floor(m.year)} — {m.title}
         </div>
       </div>
-      <div className="mt-2 leading-relaxed text-slate-300">{m.blurb}</div>
+      <div className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">
+        {m.blurb}
+      </div>
       {m.link && (
         <div className="mt-2">
           <a
             href={m.link}
-            className="text-[11px] text-slate-300 underline hover:opacity-80"
+            className="text-[11px] font-medium text-blue-600 underline hover:opacity-80 dark:text-blue-400"
           >
-            Learn more
+            View project →
           </a>
         </div>
       )}
@@ -141,7 +146,6 @@ function DarkTooltip({ active, payload }: DarkTooltipProps) {
   );
 }
 
-/** Optional legend rendered above the chart */
 function Legend() {
   const items: { name: Category; color: string }[] = [
     { name: "Education", color: catColor.Education },
@@ -149,7 +153,7 @@ function Legend() {
     { name: "Project", color: catColor.Project },
   ];
   return (
-    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
       {items.map((it) => (
         <span key={it.name} className="inline-flex items-center gap-2">
           <span
@@ -163,7 +167,6 @@ function Legend() {
   );
 }
 
-/** The timeline component */
 export default function JourneyTimeline({
   milestones = data,
   height = 280,
@@ -185,37 +188,43 @@ export default function JourneyTimeline({
           >
             <defs>
               <linearGradient id="journey-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity={0.35} />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity={0.05} />
+                <stop
+                  offset="0%"
+                  style={{ stopColor: "var(--chart-fill-start)" }}
+                  stopOpacity={0.28}
+                />
+                <stop
+                  offset="100%"
+                  style={{ stopColor: "var(--chart-fill-start)" }}
+                  stopOpacity={0.03}
+                />
               </linearGradient>
             </defs>
 
-            <CartesianGrid stroke="rgba(255,255,255,0.08)" vertical={false} />
+            <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
 
             <XAxis
               dataKey="year"
               type="number"
-              domain={["dataMin - 0.25", "dataMax + 0.25"]}
-              tick={{ fill: "rgba(255,255,255,0.7)", fontSize: 12 }}
-              axisLine={{ stroke: "rgba(255,255,255,0.15)" }}
-              tickLine={{ stroke: "rgba(255,255,255,0.15)" }}
+              domain={["dataMin - 0.3", "dataMax + 0.3"]}
+              tick={{ fill: "var(--chart-axis)", fontSize: 12 }}
+              axisLine={{ stroke: "var(--chart-axis-line)" }}
+              tickLine={{ stroke: "var(--chart-axis-line)" }}
               allowDecimals={false}
             />
             <YAxis domain={[0, 100]} hide />
 
-            <Tooltip content={<DarkTooltip />} />
+            <Tooltip content={<ThemeTooltip />} />
 
-            {/* Soft “progress” curve to guide the eye */}
             <Area
               type="monotone"
               dataKey="value"
-              stroke="rgba(255,255,255,0.9)"
+              stroke="var(--chart-stroke)"
               strokeWidth={2}
               fill="url(#journey-fill)"
               activeDot={{ r: 5, strokeWidth: 0 }}
             />
 
-            {/* Category-colored reference dots */}
             {milestones.map((m, idx) => (
               <ReferenceDot
                 key={`${m.year}-${idx}`}
@@ -223,8 +232,8 @@ export default function JourneyTimeline({
                 y={m.value}
                 r={5}
                 fill={catColor[m.category]}
-                stroke="rgba(0,0,0,0.25)"
-                strokeWidth={0}
+                stroke="var(--chart-dot-stroke)"
+                strokeWidth={1.5}
               />
             ))}
           </AreaChart>

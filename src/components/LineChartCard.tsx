@@ -14,7 +14,7 @@ import {
 type Point = Record<string, string | number>;
 
 type YFormatOptions = Intl.NumberFormatOptions & {
-  locale?: string; // defaults to browser locale
+  locale?: string;
 };
 
 type Props = {
@@ -23,7 +23,7 @@ type Props = {
   xKey: keyof Point;
   yKey: keyof Point;
   yLabel?: string;
-  yFormatOptions?: YFormatOptions; // ← serializable object, not a function
+  yFormatOptions?: YFormatOptions;
 };
 
 export default function LineChartCard({
@@ -41,17 +41,25 @@ export default function LineChartCard({
   );
 
   return (
-    <div className="mt-6 rounded-2xl border bg-white p-4 shadow-sm">
-      <h3 className="font-semibold mb-3">{title}</h3>
+    <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
+      <h3 className="mb-3 font-semibold text-slate-900 dark:text-white">
+        {title}
+      </h3>
       <div style={{ width: "100%", height: 260 }}>
         <ResponsiveContainer>
           <LineChart
             data={data}
             margin={{ top: 10, right: 10, bottom: 0, left: 0 }}
           >
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey={xKey as string} />
+            <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="3 3" />
+            <XAxis
+              dataKey={xKey as string}
+              tick={{ fill: "var(--chart-axis)", fontSize: 12 }}
+              axisLine={{ stroke: "var(--chart-axis-line)" }}
+            />
             <YAxis
+              tick={{ fill: "var(--chart-axis)", fontSize: 12 }}
+              axisLine={{ stroke: "var(--chart-axis-line)" }}
               tickFormatter={(v: number) => nf.format(v)}
               label={
                 yLabel
@@ -60,6 +68,7 @@ export default function LineChartCard({
                       angle: -90,
                       position: "insideLeft",
                       offset: 10,
+                      fill: "var(--chart-axis)",
                     }
                   : undefined
               }
@@ -72,7 +81,12 @@ export default function LineChartCard({
               }}
               labelClassName="text-sm"
             />
-            <Line type="monotone" dataKey={yKey as string} dot={false} />
+            <Line
+              type="monotone"
+              dataKey={yKey as string}
+              stroke="var(--chart-stroke)"
+              dot={false}
+            />
           </LineChart>
         </ResponsiveContainer>
       </div>

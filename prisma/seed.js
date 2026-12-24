@@ -1,44 +1,126 @@
 /**
- * Prisma seed (SQLite) — easy to edit & safe to re-run.
- * - Edit the DATA array with your real projects.
- * - By default, it UPSERTS (updates/creates) without deleting other projects.
- * - To wipe demo data first, run with SEED_RESET=1 (see instructions below).
+ * Prisma seed (PostgreSQL) — safe to re-run.
+ * - By default, UPSERTS the real projects below and does not delete unrelated rows.
+ * - To wipe existing dummy/old projects first, run:
+ *   SEED_RESET=1 node prisma/seed.js
+ * - Keep this list in sync with src/data/projects.ts.
  */
 
-import { PrismaClient } from "@prisma/client";
+/* eslint-disable @typescript-eslint/no-require-imports */
+const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
 
-// ---------- 1) EDIT ME LATER: your portfolio data ----------
 /** @type {{
  *  slug: string;
  *  title: string;
  *  summary: string;
  *  year: number;
- *  cover?: string;
+ *  cover: string | null;
  *  tags: string[];
- *  metrics?: { label: string; value: string }[];
+ *  metrics: { label: string; value: string }[];
  * }[]} */
 const DATA = [
   {
-    slug: "brazilian-ecommerce-analysis", // This will be your URL: /projects/brazilian-ecommerce-analysis
+    slug: "fraud-detection-cheque-verification",
+    title: "Fraud Detection & Automated Cheque Verification",
+    summary:
+      "Designed, implemented, and validated an Automated Cheque Verification System handling ₱1T+ in annual transactions with MICR recognition, UV security checks, ACH clearing, and BSP regulatory compliance.",
+    year: 2022,
+    cover: null,
+    tags: [
+      "QA Automation",
+      "Selenium",
+      "Java",
+      "TestNG",
+      "SQL",
+      "Banking",
+      "Compliance",
+    ],
+    metrics: [
+      { label: "Annual Volume", value: "₱1T+" },
+      { label: "Manual Effort", value: "-45%" },
+      { label: "Regulatory", value: "BSP Aligned" },
+    ],
+  },
+  {
+    slug: "claims-management-system",
+    title: "Claims Management System & RBAC Security",
+    summary:
+      "Engineered role-based access control (RBAC) modules, integrated claims workflows, and automated regression and integration testing for a utility platform serving 15M+ residents.",
+    year: 2021,
+    cover: null,
+    tags: [
+      "QA Automation",
+      "Selenium",
+      "Java",
+      "TestNG",
+      "RBAC",
+      "CI/CD",
+      "Energy",
+    ],
+    metrics: [
+      { label: "Residents Served", value: "15M+" },
+      { label: "Settlement Errors", value: "-35%" },
+      { label: "Manual Testing", value: "-40%" },
+      { label: "Release Reliability", value: "+30%" },
+    ],
+  },
+  {
+    slug: "airbnb-demand-prediction",
+    title: "Airbnb Demand Prediction",
+    summary:
+      "Demand forecasting model using SQL, Python, and Tableau across booking, review, weather, and event data. Gradient Boosting reached R² 0.9277 to inform pricing and availability strategy.",
+    year: 2024,
+    cover: null,
+    tags: ["Python", "SQL", "Tableau", "Machine Learning", "Forecasting"],
+    metrics: [
+      { label: "Model R²", value: "0.9277" },
+      { label: "Algorithm", value: "GBM" },
+    ],
+  },
+  {
+    slug: "casecraft-legal-tech",
+    title: "CaseCraft — Gen-AI Legal Tech",
+    summary:
+      "Generative AI solution automating legal document drafting, case summarization, argument generation, and moot court preparation to streamline legal workflows.",
+    year: 2024,
+    cover: null,
+    tags: ["Gen-AI", "NLP", "Python", "Legal Tech"],
+    metrics: [
+      { label: "Domain", value: "Legal Tech" },
+      { label: "Core Tech", value: "Gen-AI & NLP" },
+    ],
+  },
+  {
+    slug: "customer-behaviour-analysis",
+    title: "Customer Behaviour Analysis",
+    summary:
+      "Comprehensive analysis of customer buying habits using Python, Tableau, and RapidMiner to inform marketing strategy and business decision-making.",
+    year: 2024,
+    cover: null,
+    tags: ["Python", "Tableau", "RapidMiner", "Analytics"],
+    metrics: [
+      { label: "Toolkit", value: "Python · Tableau" },
+      { label: "Focus", value: "Buying Habits" },
+    ],
+  },
+  {
+    slug: "brazilian-ecommerce-analysis",
     title: "Olist E-Commerce Ecosystem Analysis",
     summary:
-      "An end-to-end data engineering and analytics pipeline. I built a modular Python ETL to process 100k+ orders, optimized SQL schemas for business KPIs, and designed a strategic Tableau dashboard to visualize logistics and revenue growth.",
+      "End-to-end data engineering and analytics pipeline processing 100k+ orders across 9 relational tables, with modular Python ETL, SQL KPI modeling, and an interactive Tableau Public dashboard.",
     year: 2024,
-    cover: "/projects/olist-cover.jpg", // Make sure to put an image in public/projects/
-    tags: ["Python (ETL)", "SQL", "Tableau", "Next.js"],
+    cover: "/olist-cover.png",
+    tags: ["Python", "SQL", "Tableau", "ETL"],
     metrics: [
       { label: "Dataset Size", value: "100k+ Orders" },
-      { label: "Engineering", value: "Modular Pipeline" },
+      { label: "Revenue Fix", value: "15% Gap Found" },
     ],
   },
 ];
-// -----------------------------------------------------------
 
-// Optional: set SEED_RESET=1 to wipe Projects/Tags/Metrics before seeding
 const SHOULD_RESET = process.env.SEED_RESET === "1";
 
-// ---------- helpers ----------
 async function ensureTag(name) {
   return prisma.tag.upsert({
     where: { name },
@@ -48,10 +130,8 @@ async function ensureTag(name) {
 }
 
 async function syncProject(p) {
-  // 1) ensure all tags exist
   const tags = await Promise.all((p.tags ?? []).map(ensureTag));
 
-  // 2) upsert project main fields
   const project = await prisma.project.upsert({
     where: { slug: p.slug },
     update: {
@@ -70,7 +150,6 @@ async function syncProject(p) {
     },
   });
 
-  // 3) replace tag relations (simple & deterministic)
   await prisma.projectTag.deleteMany({ where: { projectId: project.id } });
   if (tags.length) {
     await prisma.projectTag.createMany({
@@ -78,7 +157,6 @@ async function syncProject(p) {
     });
   }
 
-  // 4) replace metrics (simple & deterministic)
   await prisma.metric.deleteMany({ where: { projectId: project.id } });
   if (p.metrics?.length) {
     await prisma.metric.createMany({
@@ -94,35 +172,29 @@ async function syncProject(p) {
 }
 
 async function validateData() {
-  // unique slugs check
   const slugs = new Set();
   for (const p of DATA) {
     if (!p.slug || !p.title) {
       throw new Error(
-        `Each project needs at least 'slug' and 'title'. Offender: ${JSON.stringify(
-          p,
-        )}`,
+        `Each project needs at least 'slug' and 'title'. Offender: ${JSON.stringify(p)}`
       );
     }
     if (slugs.has(p.slug)) {
-      throw new Error(
-        `Duplicate slug "${p.slug}" in DATA. Slugs must be unique.`,
-      );
+      throw new Error(`Duplicate slug "${p.slug}" in DATA. Slugs must be unique.`);
     }
     slugs.add(p.slug);
   }
 }
 
 async function resetAll() {
-  console.log("🧹 Resetting tables: metrics, projectTag, projects, tags...");
+  console.log("Resetting tables: Metric, ProjectTag, Project, Tag...");
   await prisma.metric.deleteMany({});
   await prisma.projectTag.deleteMany({});
   await prisma.project.deleteMany({});
   await prisma.tag.deleteMany({});
-  console.log("✅ Reset complete.");
+  console.log("Reset complete.");
 }
 
-// ---------- main ----------
 async function main() {
   await validateData();
 
@@ -132,13 +204,8 @@ async function main() {
 
   console.log(`Seeding ${DATA.length} project(s)...`);
   for (const p of DATA) {
-    try {
-      console.log(`➡️  ${p.slug}`);
-      await syncProject(p);
-      console.log(`   ✅ done`);
-    } catch (e) {
-      console.error(`   ❌ failed:`, e?.message || e);
-    }
+    console.log(`-> ${p.slug}`);
+    await syncProject(p);
   }
 
   const [pc, tc, mc] = await Promise.all([
@@ -148,7 +215,7 @@ async function main() {
   ]);
 
   console.log(
-    `\n🎉 Seed finished. Totals → Projects: ${pc}, Tags: ${tc}, Metrics: ${mc}`,
+    `Seed finished. Totals -> Projects: ${pc}, Tags: ${tc}, Metrics: ${mc}`
   );
 }
 

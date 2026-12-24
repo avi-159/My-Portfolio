@@ -3,16 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import ProjectsFilters from "@/components/ProjectsFilters";
 import ProjectCard from "@/components/ProjectCard";
-
-export type ProjectDTO = {
-  slug: string;
-  title: string;
-  summary: string;
-  year: number;
-  cover: string | null;
-  tags: string[];
-  metrics: { label: string; value: string }[];
-};
+import type { ProjectDTO } from "@/lib/queries";
 
 export default function ProjectsBrowser({
   allProjects,
@@ -47,9 +38,9 @@ export default function ProjectsBrowser({
     <>
       <ProjectsFilters allTags={allTags} />
 
-      <p className="mb-3 text-sm text-slate-600">
-        Showing <span className="font-medium">{filtered.length}</span> of{" "}
-        {allProjects.length}
+      <p className="mb-4 text-sm text-slate-600 dark:text-slate-400">
+        Showing <span className="font-medium text-slate-900 dark:text-white">{filtered.length}</span>{" "}
+        of {allProjects.length} projects
       </p>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -59,7 +50,7 @@ export default function ProjectsBrowser({
       </div>
 
       {filtered.length === 0 && (
-        <div className="mt-6 rounded-xl border bg-white p-6 text-slate-600">
+        <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
           No projects match your filters.
         </div>
       )}
