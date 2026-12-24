@@ -8,7 +8,7 @@ export default function ProjectCard({ project }: { project: ProjectDTO }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-blue-500/50 hover:shadow-lg dark:border-white/10 dark:bg-slate-900/70 dark:shadow-2xl"
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-lg dark:border-white/10 dark:bg-slate-900/60 dark:shadow-2xl dark:hover:border-emerald-400/50"
     >
       {/* Visual header */}
       <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-slate-800/70">
@@ -23,8 +23,8 @@ export default function ProjectCard({ project }: { project: ProjectDTO }) {
             priority={false}
           />
         ) : (
-          <div className="flex h-full flex-col justify-between bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 p-5 dark:from-slate-800 dark:via-slate-900 dark:to-blue-950/60">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-blue-700 dark:text-blue-300">
+          <div className="flex h-full flex-col justify-between bg-gradient-to-br from-slate-100 via-emerald-50/70 to-teal-100/70 p-5 dark:from-slate-800/90 dark:via-slate-900 dark:to-emerald-950/50">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
               {project.tags[0] ?? "Project"}
             </span>
             <div className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">
@@ -48,10 +48,10 @@ export default function ProjectCard({ project }: { project: ProjectDTO }) {
       {/* Content */}
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-3 flex items-start justify-between gap-3">
-          <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
+          <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
             {project.title}
           </h3>
-          <span className="shrink-0 rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 font-mono text-xs text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
+          <span className="shrink-0 rounded-full border border-slate-200 bg-slate-100/90 px-2.5 py-0.5 font-mono text-xs text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
             {project.year}
           </span>
         </div>
@@ -65,7 +65,7 @@ export default function ProjectCard({ project }: { project: ProjectDTO }) {
           {project.tags.slice(0, 4).map((t) => (
             <span
               key={t}
-              className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-medium text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300"
+              className="rounded-full border border-emerald-200 bg-emerald-50/90 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300"
             >
               {t}
             </span>
@@ -74,7 +74,7 @@ export default function ProjectCard({ project }: { project: ProjectDTO }) {
 
         {/* Metrics */}
         {project.metrics.length > 0 && (
-          <div className="mt-auto grid grid-cols-2 gap-3 border-t border-slate-200 pt-4 dark:border-white/10">
+          <div className="mt-auto grid grid-cols-2 gap-3 border-t border-slate-200/80 pt-4 dark:border-white/10">
             {project.metrics.slice(0, 2).map((m) => (
               <div key={m.label} className="flex flex-col">
                 <span className="text-base font-bold text-slate-900 dark:text-white">

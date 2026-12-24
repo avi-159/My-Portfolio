@@ -5,34 +5,42 @@ export default function Home() {
   const featured = getFeaturedProjects();
 
   return (
-    <section className="space-y-12">
-      {/* 1) HERO */}
+    <section className="space-y-12 fade-up">
+      {/* 1) HERO — Indigo / Cyan accent */}
       <div className="grid gap-8">
         <div>
-          <p className="mb-3 inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/90 px-3.5 py-1 text-xs font-medium text-indigo-700 backdrop-blur-sm dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-indigo-300">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-cyan-500 dark:bg-cyan-400"
+              aria-hidden="true"
+            />
             QA Automation · Enterprise Systems · Business Analytics
           </p>
-          <h1 className="text-4xl font-bold leading-tight text-slate-900 md:text-6xl dark:text-white">
-            Engineer. Analyst. Problem Solver. Storyteller.
+          <h1 className="text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-6xl dark:text-white">
+            Engineer. Analyst.{" "}
+            <span className="bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text text-transparent dark:from-indigo-400 dark:to-cyan-300">
+              Problem Solver.
+            </span>{" "}
+            Storyteller.
           </h1>
 
-          <p className="mt-4 max-w-2xl text-slate-600 dark:text-slate-300">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
             I’m Avinash Pachauri — a QA Test Engineer (3+ years at Infosys) and
             MSc Business Analytics graduate (1.1, University of Galway). I build
             scalable test automation, validate mission-critical enterprise
             systems, and turn complex data into clear, measurable decisions.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/projects"
-              className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+              className="rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-95 dark:from-indigo-500 dark:to-cyan-500"
             >
               View Projects
             </Link>
             <Link
               href="/contact"
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-100 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
+              className="rounded-xl border border-slate-300/90 bg-white/80 px-5 py-2.5 text-sm font-medium text-slate-900 backdrop-blur-sm transition hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
             >
               Contact Me
             </Link>
@@ -40,7 +48,7 @@ export default function Home() {
               href="/Avinash_Pachauri.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-100 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
+              className="rounded-xl border border-slate-300/90 bg-white/80 px-5 py-2.5 text-sm font-medium text-slate-900 backdrop-blur-sm transition hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
             >
               Download CV
             </Link>
@@ -51,15 +59,15 @@ export default function Home() {
       {/* AT A GLANCE */}
       <section
         aria-labelledby="glance-title"
-        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5 dark:backdrop-blur-sm"
+        className="rounded-2xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55"
       >
         <h2
           id="glance-title"
-          className="text-sm font-semibold text-slate-900 dark:text-slate-200"
+          className="text-sm font-semibold text-slate-900 dark:text-slate-100"
         >
           At a glance
         </h2>
-        <ul className="mt-2 grid gap-2 text-sm text-slate-600 md:grid-cols-3 dark:text-slate-300">
+        <ul className="mt-2.5 grid gap-2 text-sm text-slate-600 md:grid-cols-3 dark:text-slate-300">
           <li>
             • 3+ years delivering QA automation &amp; enterprise testing across
             banking &amp; energy
@@ -75,7 +83,7 @@ export default function Home() {
       {/* 2) STORY TEASER */}
       <section
         aria-labelledby="story-title"
-        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5 dark:backdrop-blur-sm"
+        className="rounded-2xl border border-slate-200/80 bg-white/75 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55"
       >
         <h2
           id="story-title"
@@ -95,7 +103,7 @@ export default function Home() {
         <div className="mt-4">
           <Link
             href="/about"
-            className="inline-flex items-center text-sm font-medium text-blue-600 hover:underline dark:text-slate-300"
+            className="inline-flex items-center text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
           >
             Read my full story →
           </Link>
@@ -119,9 +127,9 @@ export default function Home() {
           ].map((m) => (
             <div
               key={m.label}
-              className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5 dark:backdrop-blur-sm"
+              className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition hover:border-indigo-400/50 dark:border-white/10 dark:bg-slate-900/55 dark:hover:border-indigo-400/40"
             >
-              <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+              <div className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                 {m.value}
               </div>
               <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">
@@ -143,7 +151,7 @@ export default function Home() {
           </h2>
           <Link
             href="/projects"
-            className="text-sm font-medium text-blue-600 hover:underline dark:text-slate-300"
+            className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
           >
             View all projects →
           </Link>
@@ -154,16 +162,16 @@ export default function Home() {
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
-              className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-500/50 hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:backdrop-blur-sm dark:hover:bg-white/10"
+              className="group flex flex-col rounded-2xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-indigo-400/60 hover:shadow-md dark:border-white/10 dark:bg-slate-900/55 dark:hover:border-indigo-400/40 dark:hover:bg-slate-900/75"
               aria-label={project.title}
             >
-              <span className="text-xs font-medium text-blue-700 dark:text-blue-300">
+              <span className="text-xs font-medium text-indigo-600 dark:text-cyan-300">
                 {project.category}
               </span>
-              <h3 className="mt-1.5 font-semibold text-slate-900 group-hover:text-blue-600 dark:text-slate-100 dark:group-hover:text-blue-400">
+              <h3 className="mt-1.5 font-semibold text-slate-900 transition-colors group-hover:text-indigo-600 dark:text-slate-100 dark:group-hover:text-indigo-300">
                 {project.title}
               </h3>
-              <p className="mt-2 line-clamp-3 text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 {project.summary}
               </p>
               <p className="mt-auto pt-4 text-xs text-slate-500 dark:text-slate-400">
@@ -183,7 +191,7 @@ export default function Home() {
           Skills Snapshot
         </h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <ul className="space-y-2 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+          <ul className="space-y-2.5 rounded-2xl border border-slate-200/80 bg-white/75 p-5 text-sm text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55 dark:text-slate-300">
             <li>
               <span className="font-medium text-slate-900 dark:text-slate-100">
                 QA &amp; Testing:
@@ -204,7 +212,7 @@ export default function Home() {
               Postman, HP ALM, Jira, Git, SoapUI/RestAssured, Agile &amp; Scrum
             </li>
           </ul>
-          <ul className="space-y-2 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+          <ul className="space-y-2.5 rounded-2xl border border-slate-200/80 bg-white/75 p-5 text-sm text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55 dark:text-slate-300">
             <li>
               <span className="font-medium text-slate-900 dark:text-slate-100">
                 Data &amp; BI:
@@ -231,7 +239,7 @@ export default function Home() {
       {/* 6) ACHIEVEMENTS STRIP */}
       <section
         aria-labelledby="achievements-title"
-        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5 dark:backdrop-blur-sm"
+        className="rounded-2xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55"
       >
         <h2
           id="achievements-title"
@@ -248,7 +256,7 @@ export default function Home() {
           ].map((badge) => (
             <span
               key={badge}
-              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200"
+              className="rounded-full border border-slate-200 bg-slate-50/90 px-3 py-1 text-sm text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200"
             >
               {badge}
             </span>
@@ -257,7 +265,7 @@ export default function Home() {
       </section>
 
       {/* 7) CONTACT BANNER */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5 dark:backdrop-blur-sm">
+      <section className="rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-white/85 to-indigo-50/75 p-6 shadow-sm backdrop-blur-md dark:border-indigo-400/20 dark:from-slate-900/70 dark:to-indigo-950/40">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
@@ -270,7 +278,7 @@ export default function Home() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+              className="rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 px-4 py-2 text-sm font-medium text-white transition hover:opacity-95 dark:from-indigo-500 dark:to-cyan-500"
             >
               Contact Me
             </Link>
@@ -278,7 +286,7 @@ export default function Home() {
               href="/Avinash_Pachauri.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-100 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
+              className="rounded-xl border border-slate-300 bg-white/80 px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
             >
               Download CV
             </Link>

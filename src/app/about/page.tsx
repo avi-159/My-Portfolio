@@ -3,13 +3,20 @@ import JourneyTimeline from "@/components/JourneyTimeline";
 
 export default function AboutPage() {
   return (
-    <section className="space-y-12">
-      {/* Intro */}
+    <section className="space-y-12 fade-up">
+      {/* Intro — Violet / Blue accent */}
       <header>
-        <h1 className="text-3xl font-bold text-slate-900 md:text-5xl dark:text-white">
+        <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50/90 px-3 py-1 text-xs font-medium text-violet-700 backdrop-blur-sm dark:border-violet-400/30 dark:bg-violet-500/10 dark:text-violet-300">
+          <span
+            className="h-1.5 w-1.5 rounded-full bg-violet-500 dark:bg-violet-400"
+            aria-hidden="true"
+          />
+          Background &amp; Growth Trajectory
+        </p>
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 md:text-5xl dark:text-white">
           About Me
         </h1>
-        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">
+        <p className="mt-3 max-w-2xl leading-relaxed text-slate-600 dark:text-slate-300">
           I’m a QA Test Engineer and Business Analytics graduate who blends
           engineering rigour with data storytelling — building reliable
           automation, validating regulated enterprise systems, and turning
@@ -20,7 +27,7 @@ export default function AboutPage() {
       {/* Combined Education + Professional Journey */}
       <section
         aria-labelledby="journey-title"
-        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5 dark:backdrop-blur-sm"
+        className="rounded-2xl border border-slate-200/80 bg-white/75 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2
@@ -53,7 +60,7 @@ export default function AboutPage() {
         </h2>
 
         <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition hover:border-violet-400/50 dark:border-white/10 dark:bg-slate-900/55">
             <h3 className="font-semibold text-slate-900 dark:text-slate-100">
               Engineering roots → DRDO
             </h3>
@@ -64,7 +71,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition hover:border-violet-400/50 dark:border-white/10 dark:bg-slate-900/55">
             <h3 className="font-semibold text-slate-900 dark:text-slate-100">
               Infosys — QA &amp; automation
             </h3>
@@ -76,7 +83,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition hover:border-violet-400/50 dark:border-white/10 dark:bg-slate-900/55">
             <h3 className="font-semibold text-slate-900 dark:text-slate-100">
               MSc Business Analytics — UoG
             </h3>
@@ -87,7 +94,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition hover:border-violet-400/50 dark:border-white/10 dark:bg-slate-900/55">
             <h3 className="font-semibold text-slate-900 dark:text-slate-100">
               Today &amp; beyond
             </h3>
@@ -106,7 +113,7 @@ export default function AboutPage() {
           Education
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55">
             <div className="flex items-start justify-between gap-2">
               <h3 className="font-semibold text-slate-900 dark:text-white">
                 University of Galway
@@ -115,7 +122,7 @@ export default function AboutPage() {
                 2023 – 2024
               </span>
             </div>
-            <p className="mt-1 text-sm font-medium text-blue-700 dark:text-blue-300">
+            <p className="mt-1 text-sm font-medium text-violet-700 dark:text-violet-300">
               MSc in Business Analytics — 1.1 Honours
             </p>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
@@ -125,7 +132,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55">
             <div className="flex items-start justify-between gap-2">
               <h3 className="font-semibold text-slate-900 dark:text-white">
                 Vellore Institute of Technology, India
@@ -134,7 +141,7 @@ export default function AboutPage() {
                 2015 – 2019
               </span>
             </div>
-            <p className="mt-1 text-sm font-medium text-blue-700 dark:text-blue-300">
+            <p className="mt-1 text-sm font-medium text-violet-700 dark:text-violet-300">
               BTech in Mechanical Engineering — CGPA 8.3/10
             </p>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
@@ -146,7 +153,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTAs */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5 dark:backdrop-blur-sm">
+      <section className="rounded-2xl border border-violet-200/80 bg-gradient-to-br from-white/85 to-violet-50/70 p-6 shadow-sm backdrop-blur-md dark:border-violet-400/20 dark:from-slate-900/70 dark:to-violet-950/40">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
@@ -160,13 +167,13 @@ export default function AboutPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/projects"
-              className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+              className="rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:opacity-95 dark:from-violet-500 dark:to-blue-500"
             >
               View Projects
             </Link>
             <Link
               href="/contact"
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-100 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
+              className="rounded-xl border border-slate-300 bg-white/80 px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
             >
               Contact Me
             </Link>
@@ -174,7 +181,7 @@ export default function AboutPage() {
               href="/Avinash_Pachauri.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-100 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
+              className="rounded-xl border border-slate-300 bg-white/80 px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-white dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
             >
               Download CV
             </Link>

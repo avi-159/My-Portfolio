@@ -9,9 +9,9 @@
   --chart-grid: rgba(15, 23, 42, 0.1);
   --chart-axis: rgba(15, 23, 42, 0.65);
   --chart-axis-line: rgba(15, 23, 42, 0.15);
-  --chart-stroke: #0f172a;
-  --chart-fill-start: #0f172a;
-  --chart-dot-stroke: rgba(255, 255, 255, 0.9);
+  --chart-stroke: #4f46e5;
+  --chart-fill-start: #6366f1;
+  --chart-dot-stroke: rgba(255, 255, 255, 0.95);
 }
 
 .dark {
@@ -19,11 +19,11 @@
   --background: #020617;
   --foreground: #f1f5f9;
   --chart-grid: rgba(255, 255, 255, 0.08);
-  --chart-axis: rgba(255, 255, 255, 0.7);
-  --chart-axis-line: rgba(255, 255, 255, 0.15);
-  --chart-stroke: rgba(255, 255, 255, 0.9);
-  --chart-fill-start: #ffffff;
-  --chart-dot-stroke: rgba(2, 6, 23, 0.8);
+  --chart-axis: rgba(255, 255, 255, 0.72);
+  --chart-axis-line: rgba(255, 255, 255, 0.16);
+  --chart-stroke: #a78bfa;
+  --chart-fill-start: #8b5cf6;
+  --chart-dot-stroke: rgba(2, 6, 23, 0.9);
 }
 
 @theme inline {
@@ -39,5 +39,26 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+  }
 }
