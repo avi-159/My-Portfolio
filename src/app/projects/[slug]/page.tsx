@@ -130,7 +130,7 @@ export default async function ProjectDetail({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Left: Narrative & Highlights */}
         <div className="space-y-8 lg:col-span-2">
-          <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55">
+          <section className="rounded-2xl border border-slate-200/90 bg-white/82 p-6 shadow-[0_8px_26px_-12px_rgba(37,99,235,0.18)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
               Overview
             </h2>
@@ -140,7 +140,7 @@ export default async function ProjectDetail({
           </section>
 
           {project.highlights.length > 0 && (
-            <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55">
+            <section className="rounded-2xl border border-slate-200/90 bg-white/82 p-6 shadow-[0_8px_26px_-12px_rgba(37,99,235,0.18)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
               <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
                 Key Contributions
               </h2>
@@ -181,7 +181,7 @@ export default async function ProjectDetail({
         {/* Right: Metrics, Outcome, Links */}
         <aside className="space-y-6">
           {project.metrics.length > 0 && (
-            <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55">
+            <div className="rounded-2xl border border-slate-200/90 bg-white/82 p-6 shadow-[0_8px_26px_-12px_rgba(37,99,235,0.18)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
               <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                 Key Metrics
               </h3>
@@ -214,7 +214,7 @@ export default async function ProjectDetail({
           )}
 
           {project.links && project.links.length > 0 && (
-            <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55">
+            <div className="rounded-2xl border border-slate-200/90 bg-white/82 p-6 shadow-[0_8px_26px_-12px_rgba(37,99,235,0.18)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
               <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                 Project Links
               </h3>

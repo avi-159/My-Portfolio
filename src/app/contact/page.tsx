@@ -90,7 +90,7 @@ export default function ContactPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="mt-6 space-y-4 rounded-2xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55"
+        className="mt-6 space-y-4 rounded-2xl border border-sky-200/80 bg-white/82 p-6 shadow-[0_10px_30px_-14px_rgba(2,132,199,0.24)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm"
       >
         <div>
           <label

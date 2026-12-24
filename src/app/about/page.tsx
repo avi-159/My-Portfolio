@@ -27,7 +27,7 @@ export default function AboutPage() {
       {/* Combined Education + Professional Journey */}
       <section
         aria-labelledby="journey-title"
-        className="rounded-2xl border border-slate-200/80 bg-white/75 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55"
+        className="rounded-2xl border border-violet-200/70 bg-white/80 p-6 shadow-[0_8px_28px_-14px_rgba(124,58,237,0.22)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2
@@ -60,7 +60,7 @@ export default function AboutPage() {
         </h2>
 
         <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
-          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition hover:border-violet-400/50 dark:border-white/10 dark:bg-slate-900/55">
+          <div className="rounded-xl border border-violet-200/70 bg-white/80 p-4 shadow-[0_6px_20px_-12px_rgba(124,58,237,0.2)] backdrop-blur-lg transition hover:-translate-y-0.5 hover:border-violet-400/70 dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
             <h3 className="font-semibold text-slate-900 dark:text-slate-100">
               Engineering roots → DRDO
             </h3>
@@ -71,7 +71,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition hover:border-violet-400/50 dark:border-white/10 dark:bg-slate-900/55">
+          <div className="rounded-xl border border-violet-200/70 bg-white/80 p-4 shadow-[0_6px_20px_-12px_rgba(124,58,237,0.2)] backdrop-blur-lg transition hover:-translate-y-0.5 hover:border-violet-400/70 dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
             <h3 className="font-semibold text-slate-900 dark:text-slate-100">
               Infosys — QA &amp; automation
             </h3>
@@ -83,7 +83,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition hover:border-violet-400/50 dark:border-white/10 dark:bg-slate-900/55">
+          <div className="rounded-xl border border-violet-200/70 bg-white/80 p-4 shadow-[0_6px_20px_-12px_rgba(124,58,237,0.2)] backdrop-blur-lg transition hover:-translate-y-0.5 hover:border-violet-400/70 dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
             <h3 className="font-semibold text-slate-900 dark:text-slate-100">
               MSc Business Analytics — UoG
             </h3>
@@ -94,7 +94,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition hover:border-violet-400/50 dark:border-white/10 dark:bg-slate-900/55">
+          <div className="rounded-xl border border-violet-200/70 bg-white/80 p-4 shadow-[0_6px_20px_-12px_rgba(124,58,237,0.2)] backdrop-blur-lg transition hover:-translate-y-0.5 hover:border-violet-400/70 dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
             <h3 className="font-semibold text-slate-900 dark:text-slate-100">
               Today &amp; beyond
             </h3>
@@ -113,7 +113,7 @@ export default function AboutPage() {
           Education
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55">
+          <div className="rounded-xl border border-violet-200/70 bg-white/80 p-5 shadow-[0_6px_22px_-12px_rgba(124,58,237,0.2)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
             <div className="flex items-start justify-between gap-2">
               <h3 className="font-semibold text-slate-900 dark:text-white">
                 University of Galway
@@ -132,7 +132,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55">
+          <div className="rounded-xl border border-violet-200/70 bg-white/80 p-5 shadow-[0_6px_22px_-12px_rgba(124,58,237,0.2)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
             <div className="flex items-start justify-between gap-2">
               <h3 className="font-semibold text-slate-900 dark:text-white">
                 Vellore Institute of Technology, India

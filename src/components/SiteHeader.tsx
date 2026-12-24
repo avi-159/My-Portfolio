@@ -28,7 +28,7 @@ export default function SiteHeader() {
   const accent = getBrandAccent(pathname);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-slate-50/75 backdrop-blur-md dark:border-white/10 dark:bg-slate-950/70">
+    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/75 shadow-[0_1px_12px_-4px_rgba(15,23,42,0.08)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-950/70 dark:shadow-none">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3.5">
         <Link
           href="/"

@@ -22,6 +22,8 @@ function getPalette(scene: Scene, isDark: boolean) {
       line: string;
       glowA: string;
       glowB: string;
+      glowC: string;
+      baseTint?: string;
       accent: string;
     }
   > = {
@@ -31,14 +33,17 @@ function getPalette(scene: Scene, isDark: boolean) {
           line: "rgba(99, 102, 241, 0.16)",
           glowA: "rgba(79, 70, 229, 0.18)",
           glowB: "rgba(6, 182, 212, 0.12)",
+          glowC: "rgba(0, 0, 0, 0)",
           accent: "rgba(34, 211, 238, 0.45)",
         }
       : {
-          node: "rgba(79, 70, 229, 0.38)",
-          line: "rgba(79, 70, 229, 0.13)",
-          glowA: "rgba(99, 102, 241, 0.12)",
-          glowB: "rgba(6, 182, 212, 0.09)",
-          accent: "rgba(8, 145, 178, 0.35)",
+          baseTint: "rgba(238, 242, 255, 0.72)",
+          node: "rgba(67, 56, 202, 0.58)",
+          line: "rgba(79, 70, 229, 0.22)",
+          glowA: "rgba(99, 102, 241, 0.24)",
+          glowB: "rgba(6, 182, 212, 0.2)",
+          glowC: "rgba(165, 180, 252, 0.16)",
+          accent: "rgba(8, 145, 178, 0.62)",
         },
     projects: isDark
       ? {
@@ -46,14 +51,17 @@ function getPalette(scene: Scene, isDark: boolean) {
           line: "rgba(16, 185, 129, 0.1)",
           glowA: "rgba(16, 185, 129, 0.15)",
           glowB: "rgba(20, 184, 166, 0.1)",
+          glowC: "rgba(0, 0, 0, 0)",
           accent: "rgba(52, 211, 153, 0.55)",
         }
       : {
-          node: "rgba(5, 150, 105, 0.25)",
-          line: "rgba(5, 150, 105, 0.08)",
-          glowA: "rgba(16, 185, 129, 0.1)",
-          glowB: "rgba(13, 148, 136, 0.07)",
-          accent: "rgba(5, 150, 105, 0.38)",
+          baseTint: "rgba(236, 253, 245, 0.68)",
+          node: "rgba(5, 150, 105, 0.42)",
+          line: "rgba(5, 150, 105, 0.16)",
+          glowA: "rgba(16, 185, 129, 0.22)",
+          glowB: "rgba(20, 184, 166, 0.18)",
+          glowC: "rgba(110, 231, 183, 0.14)",
+          accent: "rgba(4, 120, 87, 0.68)",
         },
     detail: isDark
       ? {
@@ -61,14 +69,17 @@ function getPalette(scene: Scene, isDark: boolean) {
           line: "rgba(96, 165, 250, 0.08)",
           glowA: "rgba(59, 130, 246, 0.14)",
           glowB: "rgba(139, 92, 246, 0.1)",
+          glowC: "rgba(0, 0, 0, 0)",
           accent: "rgba(96, 165, 250, 0.42)",
         }
       : {
-          node: "rgba(37, 99, 235, 0.22)",
-          line: "rgba(37, 99, 235, 0.07)",
-          glowA: "rgba(59, 130, 246, 0.09)",
-          glowB: "rgba(139, 92, 246, 0.06)",
-          accent: "rgba(37, 99, 235, 0.3)",
+          baseTint: "rgba(239, 246, 255, 0.65)",
+          node: "rgba(37, 99, 235, 0.34)",
+          line: "rgba(37, 99, 235, 0.12)",
+          glowA: "rgba(59, 130, 246, 0.2)",
+          glowB: "rgba(139, 92, 246, 0.14)",
+          glowC: "rgba(147, 197, 253, 0.14)",
+          accent: "rgba(29, 78, 216, 0.48)",
         },
     about: isDark
       ? {
@@ -76,14 +87,17 @@ function getPalette(scene: Scene, isDark: boolean) {
           line: "rgba(139, 92, 246, 0.2)",
           glowA: "rgba(139, 92, 246, 0.17)",
           glowB: "rgba(59, 130, 246, 0.12)",
+          glowC: "rgba(0, 0, 0, 0)",
           accent: "rgba(96, 165, 250, 0.32)",
         }
       : {
-          node: "rgba(109, 40, 217, 0.28)",
-          line: "rgba(124, 58, 237, 0.15)",
-          glowA: "rgba(139, 92, 246, 0.1)",
-          glowB: "rgba(59, 130, 246, 0.08)",
-          accent: "rgba(37, 99, 235, 0.22)",
+          baseTint: "rgba(245, 243, 255, 0.72)",
+          node: "rgba(109, 40, 217, 0.42)",
+          line: "rgba(124, 58, 237, 0.26)",
+          glowA: "rgba(139, 92, 246, 0.22)",
+          glowB: "rgba(59, 130, 246, 0.18)",
+          glowC: "rgba(196, 181, 253, 0.18)",
+          accent: "rgba(37, 99, 235, 0.42)",
         },
     contact: isDark
       ? {
@@ -91,14 +105,17 @@ function getPalette(scene: Scene, isDark: boolean) {
           line: "rgba(14, 165, 233, 0.18)",
           glowA: "rgba(14, 165, 233, 0.16)",
           glowB: "rgba(99, 102, 241, 0.1)",
+          glowC: "rgba(0, 0, 0, 0)",
           accent: "rgba(56, 189, 248, 0.35)",
         }
       : {
-          node: "rgba(2, 132, 199, 0.28)",
-          line: "rgba(2, 132, 199, 0.14)",
-          glowA: "rgba(14, 165, 233, 0.1)",
-          glowB: "rgba(99, 102, 241, 0.06)",
-          accent: "rgba(2, 132, 199, 0.26)",
+          baseTint: "rgba(240, 249, 255, 0.75)",
+          node: "rgba(2, 132, 199, 0.45)",
+          line: "rgba(2, 132, 199, 0.24)",
+          glowA: "rgba(14, 165, 233, 0.22)",
+          glowB: "rgba(99, 102, 241, 0.14)",
+          glowC: "rgba(125, 211, 252, 0.18)",
+          accent: "rgba(3, 105, 161, 0.44)",
         },
   };
   return palettes[scene];
@@ -128,7 +145,6 @@ export default function MotionBackground() {
 
     const pointer = { x: -9999, y: -9999 };
 
-    // Deterministic-feel particle pool for home constellation
     const nodes: {
       x: number;
       y: number;
@@ -138,7 +154,6 @@ export default function MotionBackground() {
       highlight: boolean;
     }[] = [];
 
-    // QA pipeline pulses for /projects
     const pulses: {
       row: number;
       x: number;
@@ -148,28 +163,28 @@ export default function MotionBackground() {
 
     function initEntities() {
       nodes.length = 0;
-      const count = Math.min(48, Math.max(20, Math.floor((width * height) / 28000)));
+      const count = Math.min(50, Math.max(22, Math.floor((width * height) / 26000)));
       for (let i = 0; i < count; i++) {
         nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
           vx: (Math.random() - 0.5) * 0.28,
           vy: (Math.random() - 0.5) * 0.28,
-          r: Math.random() < 0.2 ? 2.6 : 1.7,
-          highlight: Math.random() < 0.22,
+          r: Math.random() < 0.22 ? 2.8 : 1.85,
+          highlight: Math.random() < 0.24,
         });
       }
 
       pulses.length = 0;
       const gap = 48;
       const rows = Math.max(4, Math.floor(height / gap));
-      const pulseCount = Math.min(10, Math.max(4, Math.floor(rows / 2)));
+      const pulseCount = Math.min(11, Math.max(5, Math.floor(rows / 2)));
       for (let i = 0; i < pulseCount; i++) {
         pulses.push({
           row: Math.floor(Math.random() * rows) * gap + gap / 2,
           x: Math.random() * width,
           speed: 0.45 + Math.random() * 0.55,
-          len: 70 + Math.random() * 110,
+          len: 75 + Math.random() * 115,
         });
       }
     }
@@ -189,13 +204,20 @@ export default function MotionBackground() {
 
     function drawAmbientGlow(pal: ReturnType<typeof getPalette>) {
       if (!ctx) return;
+
+      // Subtle atmospheric base wash in light mode so each page has distinct character
+      if (pal.baseTint) {
+        ctx.fillStyle = pal.baseTint;
+        ctx.fillRect(0, 0, width, height);
+      }
+
       const g1 = ctx.createRadialGradient(
-        width * 0.16,
-        height * 0.12,
+        width * 0.14,
+        height * 0.1,
         0,
-        width * 0.16,
-        height * 0.12,
-        Math.max(width, height) * 0.55
+        width * 0.14,
+        height * 0.1,
+        Math.max(width, height) * 0.58
       );
       g1.addColorStop(0, pal.glowA);
       g1.addColorStop(1, "transparent");
@@ -203,22 +225,37 @@ export default function MotionBackground() {
       ctx.fillRect(0, 0, width, height);
 
       const g2 = ctx.createRadialGradient(
-        width * 0.86,
-        height * 0.28,
+        width * 0.88,
+        height * 0.25,
         0,
-        width * 0.86,
-        height * 0.28,
-        Math.max(width, height) * 0.48
+        width * 0.88,
+        height * 0.25,
+        Math.max(width, height) * 0.52
       );
       g2.addColorStop(0, pal.glowB);
       g2.addColorStop(1, "transparent");
       ctx.fillStyle = g2;
       ctx.fillRect(0, 0, width, height);
+
+      if (!isDark) {
+        const g3 = ctx.createRadialGradient(
+          width * 0.5,
+          height * 0.92,
+          0,
+          width * 0.5,
+          height * 0.92,
+          Math.max(width, height) * 0.48
+        );
+        g3.addColorStop(0, pal.glowC);
+        g3.addColorStop(1, "transparent");
+        ctx.fillStyle = g3;
+        ctx.fillRect(0, 0, width, height);
+      }
     }
 
     function drawConstellation(pal: ReturnType<typeof getPalette>, step: boolean) {
       if (!ctx) return;
-      const maxDist = 145;
+      const maxDist = 150;
 
       for (const n of nodes) {
         if (step) {
@@ -229,8 +266,7 @@ export default function MotionBackground() {
         }
       }
 
-      // Connect nearby data nodes
-      ctx.lineWidth = 1;
+      ctx.lineWidth = isDark ? 1 : 1.15;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
@@ -239,7 +275,7 @@ export default function MotionBackground() {
           const dy = a.y - b.y;
           const d = Math.hypot(dx, dy);
           if (d < maxDist) {
-            ctx.globalAlpha = (1 - d / maxDist) * 0.9;
+            ctx.globalAlpha = (1 - d / maxDist) * (isDark ? 0.9 : 1);
             ctx.strokeStyle = pal.line;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -248,10 +284,9 @@ export default function MotionBackground() {
           }
         }
 
-        // Subtle pointer link
         const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-        if (pd < 160) {
-          ctx.globalAlpha = (1 - pd / 160) * 0.65;
+        if (pd < 165) {
+          ctx.globalAlpha = (1 - pd / 165) * 0.7;
           ctx.strokeStyle = pal.accent;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -262,6 +297,13 @@ export default function MotionBackground() {
 
       ctx.globalAlpha = 1;
       for (const n of nodes) {
+        // Soft halo on highlighted nodes in light mode for crisp depth
+        if (n.highlight && !isDark) {
+          ctx.fillStyle = pal.glowB;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r * 3.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.fillStyle = n.highlight ? pal.accent : pal.node;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
@@ -277,20 +319,18 @@ export default function MotionBackground() {
       if (!ctx) return;
       const gap = 48;
 
-      // Architectural QA verification dot grid
       ctx.fillStyle = pal.node;
-      ctx.globalAlpha = withPulses ? 0.5 : 0.32;
+      ctx.globalAlpha = withPulses ? (isDark ? 0.5 : 0.62) : isDark ? 0.32 : 0.42;
       for (let y = gap / 2; y < height; y += gap) {
         for (let x = gap / 2; x < width; x += gap) {
           ctx.beginPath();
-          ctx.arc(x, y, 1.15, 0, Math.PI * 2);
+          ctx.arc(x, y, isDark ? 1.15 : 1.35, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
       if (withPulses) {
-        // Horizontal faint guide lines on active lanes
-        ctx.globalAlpha = 0.8;
+        ctx.globalAlpha = 0.85;
         ctx.strokeStyle = pal.line;
         ctx.lineWidth = 1;
         for (const p of pulses) {
@@ -310,10 +350,10 @@ export default function MotionBackground() {
 
           const grad = ctx.createLinearGradient(p.x - p.len, 0, p.x, 0);
           grad.addColorStop(0, "transparent");
-          grad.addColorStop(0.85, pal.accent);
+          grad.addColorStop(0.82, pal.accent);
           grad.addColorStop(1, "transparent");
           ctx.strokeStyle = grad;
-          ctx.lineWidth = 2;
+          ctx.lineWidth = isDark ? 2 : 2.5;
           ctx.beginPath();
           ctx.moveTo(p.x - p.len, p.row);
           ctx.lineTo(p.x, p.row);
@@ -327,14 +367,12 @@ export default function MotionBackground() {
     function drawTimeSeriesWaves(pal: ReturnType<typeof getPalette>, t: number) {
       if (!ctx) return;
       const waves = [
-        { base: 0.34, amp: 24, freq: 0.0042, speed: 0.00055, color: pal.line, width: 1.5 },
-        { base: 0.52, amp: 32, freq: 0.0034, speed: 0.00042, color: pal.node, width: 1.8 },
-        { base: 0.72, amp: 20, freq: 0.0052, speed: 0.00068, color: pal.accent, width: 1.4 },
+        { base: 0.32, amp: 24, freq: 0.0042, speed: 0.00055, color: pal.line, fill: pal.glowC, width: isDark ? 1.5 : 1.8 },
+        { base: 0.52, amp: 32, freq: 0.0034, speed: 0.00042, color: pal.node, fill: pal.glowA, width: isDark ? 1.8 : 2 },
+        { base: 0.72, amp: 20, freq: 0.0052, speed: 0.00068, color: pal.accent, fill: pal.glowB, width: isDark ? 1.4 : 1.7 },
       ];
 
       for (const w of waves) {
-        ctx.strokeStyle = w.color;
-        ctx.lineWidth = w.width;
         ctx.beginPath();
         for (let x = 0; x <= width; x += 14) {
           const y =
@@ -344,7 +382,20 @@ export default function MotionBackground() {
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
+        ctx.strokeStyle = w.color;
+        ctx.lineWidth = w.width;
         ctx.stroke();
+
+        // Soft translucent fill under waves in light mode for a sleek layered chart feel
+        if (!isDark) {
+          ctx.lineTo(width, height);
+          ctx.lineTo(0, height);
+          ctx.closePath();
+          ctx.globalAlpha = 0.2;
+          ctx.fillStyle = w.fill;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
       }
     }
 
@@ -358,18 +409,25 @@ export default function MotionBackground() {
       for (let i = 0; i < ringCount; i++) {
         const progress = ((t * 0.00011 + i / ringCount) % 1 + 1) % 1;
         const r = 24 + progress * maxR;
-        ctx.globalAlpha = (1 - progress) * 0.55;
+        ctx.globalAlpha = (1 - progress) * (isDark ? 0.55 : 0.68);
         ctx.strokeStyle = i % 2 === 0 ? pal.line : pal.accent;
-        ctx.lineWidth = 1.25;
+        ctx.lineWidth = isDark ? 1.25 : 1.65;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      ctx.globalAlpha = 0.7;
+      if (!isDark) {
+        ctx.globalAlpha = 0.35;
+        ctx.fillStyle = pal.glowA;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 0.85;
       ctx.fillStyle = pal.accent;
       ctx.beginPath();
-      ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
     }

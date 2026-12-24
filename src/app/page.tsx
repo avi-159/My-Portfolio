@@ -59,7 +59,7 @@ export default function Home() {
       {/* AT A GLANCE */}
       <section
         aria-labelledby="glance-title"
-        className="rounded-2xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55"
+        className="rounded-2xl border border-indigo-200/70 bg-white/80 p-5 shadow-[0_6px_24px_-12px_rgba(79,70,229,0.22)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm"
       >
         <h2
           id="glance-title"
@@ -83,7 +83,7 @@ export default function Home() {
       {/* 2) STORY TEASER */}
       <section
         aria-labelledby="story-title"
-        className="rounded-2xl border border-slate-200/80 bg-white/75 p-6 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55"
+        className="rounded-2xl border border-indigo-200/70 bg-white/80 p-6 shadow-[0_8px_28px_-14px_rgba(79,70,229,0.22)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm"
       >
         <h2
           id="story-title"
@@ -127,7 +127,7 @@ export default function Home() {
           ].map((m) => (
             <div
               key={m.label}
-              className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition hover:border-indigo-400/50 dark:border-white/10 dark:bg-slate-900/55 dark:hover:border-indigo-400/40"
+              className="rounded-xl border border-indigo-200/70 bg-white/80 p-4 shadow-[0_6px_20px_-10px_rgba(79,70,229,0.2)] backdrop-blur-lg transition hover:-translate-y-0.5 hover:border-indigo-400/70 dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm dark:hover:border-indigo-400/40"
             >
               <div className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                 {m.value}
@@ -162,7 +162,7 @@ export default function Home() {
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
-              className="group flex flex-col rounded-2xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-indigo-400/60 hover:shadow-md dark:border-white/10 dark:bg-slate-900/55 dark:hover:border-indigo-400/40 dark:hover:bg-slate-900/75"
+              className="group flex flex-col rounded-2xl border border-indigo-200/70 bg-white/80 p-5 shadow-[0_8px_24px_-12px_rgba(79,70,229,0.22)] backdrop-blur-lg transition duration-300 hover:-translate-y-0.5 hover:border-indigo-400/80 hover:shadow-[0_14px_30px_-12px_rgba(79,70,229,0.28)] dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm dark:hover:border-indigo-400/40 dark:hover:bg-slate-900/75"
               aria-label={project.title}
             >
               <span className="text-xs font-medium text-indigo-600 dark:text-cyan-300">
@@ -191,7 +191,7 @@ export default function Home() {
           Skills Snapshot
         </h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <ul className="space-y-2.5 rounded-2xl border border-slate-200/80 bg-white/75 p-5 text-sm text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55 dark:text-slate-300">
+          <ul className="space-y-2.5 rounded-2xl border border-indigo-200/70 bg-white/80 p-5 text-sm text-slate-600 shadow-[0_8px_24px_-14px_rgba(79,70,229,0.2)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:text-slate-300 dark:shadow-sm">
             <li>
               <span className="font-medium text-slate-900 dark:text-slate-100">
                 QA &amp; Testing:
@@ -212,7 +212,7 @@ export default function Home() {
               Postman, HP ALM, Jira, Git, SoapUI/RestAssured, Agile &amp; Scrum
             </li>
           </ul>
-          <ul className="space-y-2.5 rounded-2xl border border-slate-200/80 bg-white/75 p-5 text-sm text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55 dark:text-slate-300">
+          <ul className="space-y-2.5 rounded-2xl border border-indigo-200/70 bg-white/80 p-5 text-sm text-slate-600 shadow-[0_8px_24px_-14px_rgba(79,70,229,0.2)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:text-slate-300 dark:shadow-sm">
             <li>
               <span className="font-medium text-slate-900 dark:text-slate-100">
                 Data &amp; BI:
@@ -239,7 +239,7 @@ export default function Home() {
       {/* 6) ACHIEVEMENTS STRIP */}
       <section
         aria-labelledby="achievements-title"
-        className="rounded-2xl border border-slate-200/80 bg-white/75 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55"
+        className="rounded-2xl border border-indigo-200/70 bg-white/80 p-5 shadow-[0_6px_24px_-12px_rgba(79,70,229,0.22)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm"
       >
         <h2
           id="achievements-title"

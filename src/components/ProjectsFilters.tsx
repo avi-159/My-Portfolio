@@ -63,7 +63,7 @@ export default function ProjectsFilters({ allTags }: Props) {
   const tagSet = useMemo(() => new Set(selected), [selected]);
 
   return (
-    <div className="mb-6 rounded-2xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/55">
+    <div className="mb-6 rounded-2xl border border-emerald-200/75 bg-white/80 p-4 shadow-[0_6px_22px_-12px_rgba(5,150,105,0.2)] backdrop-blur-lg dark:border-white/10 dark:bg-slate-900/55 dark:shadow-sm">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <input
           value={q}

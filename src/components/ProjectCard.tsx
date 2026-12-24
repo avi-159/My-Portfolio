@@ -8,7 +8,7 @@ export default function ProjectCard({ project }: { project: ProjectDTO }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-lg dark:border-white/10 dark:bg-slate-900/60 dark:shadow-2xl dark:hover:border-emerald-400/50"
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-emerald-200/75 bg-white/85 shadow-[0_8px_26px_-12px_rgba(5,150,105,0.2)] backdrop-blur-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/70 hover:shadow-[0_16px_34px_-14px_rgba(5,150,105,0.28)] dark:border-white/10 dark:bg-slate-900/60 dark:shadow-2xl dark:hover:border-emerald-400/50"
     >
       {/* Visual header */}
       <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-slate-800/70">
