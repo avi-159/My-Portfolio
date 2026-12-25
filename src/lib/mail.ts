@@ -37,16 +37,13 @@ export async function sendContactEmail(input: {
     return { previewUrl: null, messageId: null, skipped: true };
   }
 
-  const sentAt = new Date().toISOString(); // ISO timestamp for correlation
   const info = await transporter.sendMail({
-    from, // must be a verified single sender or domain in SendGrid
+    from, // verified sender address
     to, // your inbox
-    subject: `New contact from ${input.name} — ${sentAt} [${buildEnv}:${buildSha}]`,
+    subject: `Portfolio Inquiry: ${input.name}`,
     text:
       `Name: ${input.name}\n` +
-      `Email: ${input.email}\n` +
-      `SentAt (server): ${sentAt}\n` +
-      `Build: ${buildEnv} ${buildSha} (${buildUrl})\n\n` +
+      `Email: ${input.email}\n\n` +
       `${input.message}`,
     replyTo: input.email,
     headers: {
