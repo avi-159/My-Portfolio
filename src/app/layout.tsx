@@ -43,17 +43,33 @@ export default function RootLayout({
         <div className="mx-auto max-w-5xl px-6">
           <main className="py-10 md:py-14">{children}</main>
 
-          <footer className="mt-12 flex flex-col gap-2 border-t border-slate-200/80 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:text-slate-400">
+          <footer className="mt-12 flex flex-col gap-3 border-t border-slate-200/80 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:text-slate-400">
             <span>
               © {new Date().getFullYear()} Avinash Pachauri · QA Automation &amp;
               Business Analytics
             </span>
-            <Link
-              href="/contact"
-              className="transition hover:text-slate-900 hover:underline dark:hover:text-white"
-            >
-              Get in touch
-            </Link>
+            <div className="flex flex-wrap items-center gap-5">
+              <a
+                href="mailto:avinashpachauri6@gmail.com"
+                className="transition hover:text-slate-900 hover:underline dark:hover:text-white"
+              >
+                avinashpachauri6@gmail.com
+              </a>
+              <a
+                href="https://www.linkedin.com/in/avinash-pachauri"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-slate-900 hover:underline dark:hover:text-white"
+              >
+                LinkedIn ↗
+              </a>
+              <Link
+                href="/contact"
+                className="transition hover:text-slate-900 hover:underline dark:hover:text-white"
+              >
+                Contact
+              </Link>
+            </div>
           </footer>
         </div>
       </body>
